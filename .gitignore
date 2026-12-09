@@ -1,0 +1,14 @@
+
+#ignore env files 
+.env
+
+
+#dependencies 
+.venv/
+venv/
+env/
+
+
+# Python cache files (good practice to ignore too)
+__pycache__/
+*.pyc 
