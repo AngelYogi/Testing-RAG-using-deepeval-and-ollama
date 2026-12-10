@@ -8,10 +8,9 @@ from deepeval.test_case import LLMTestCase
 from deepeval.metrics import (
     AnswerRelevancyMetric,
     FaithfulnessMetric,
-    AnswerCorrectnessMetric
-
+    GEval
 )
-
+from deepeval.test_case import SingleTurnParams
 from app import chatbot, KNOWLEDGE_BASE
 
 from deepeval.models import OllamaModel
@@ -68,7 +67,13 @@ def test_customer_support_chatbot(data):
         model=ollama_model
     )
     
-    correctness = AnswerCorrectnessMetric(
+    correctness = GEval(
+    name="Answer Correctness",
+    criteria="Evaluate whether the actual answer is factually correct and matches the expected answer.",
+    evaluation_params=[
+        SingleTurnParams.ACTUAL_OUTPUT,
+        SingleTurnParams.EXPECTED_OUTPUT
+    ],
     threshold=0.7,
     model=ollama_model
 )

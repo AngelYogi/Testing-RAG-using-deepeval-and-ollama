@@ -33,30 +33,38 @@ E-commerce Customer Support Policies:
 
 
 
+
 def chatbot(user_question):
-
-    prompt = f"""
-    You are an e-commerce customer support assistant.
-
-    Answer the customer's question using ONLY
-    the following company policies.
-
-    If the information is not available,
-    clearly say that you don't know.
-
-    Company policies:
-    {KNOWLEDGE_BASE}
-
-    Customer question:
-    {user_question}
-    """
 
     response = client.chat(
         model="llama3.2:1b",
         messages=[
             {
+                "role": "system",
+                "content": """
+                You are an e-commerce customer support assistant.
+
+                Answer customer questions using the company policies
+                provided by the user.
+
+                Do not say you don't know if the answer is
+                explicitly available in the policies.
+
+                If the answer is not available, say:
+                "I don't have this information."
+                """
+            },
+            {
                 "role": "user",
-                "content": prompt
+                "content": f"""
+                Company policies:
+                {KNOWLEDGE_BASE}
+
+                Customer question:
+                {user_question}
+
+                Provide a short, direct answer.
+                """
             }
         ],
         options={
@@ -64,9 +72,9 @@ def chatbot(user_question):
         }
     )
 
-    answer = response.message.content
+    return response.message.content
 
-    return answer
+
 if __name__ == "__main__":
 
     question = "How long does a refund take?"
