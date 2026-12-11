@@ -1,0 +1,3 @@
+ollama qwen2.1b
+deepeval 
+python (.venv)
