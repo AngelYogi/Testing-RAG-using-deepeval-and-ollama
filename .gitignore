@@ -12,3 +12,6 @@ env/
 # Python cache files (good practice to ignore too)
 __pycache__/
 *.pyc 
+
+#deepeval cache
+.deepeval/
