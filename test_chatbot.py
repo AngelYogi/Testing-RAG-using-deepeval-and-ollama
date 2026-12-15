@@ -130,7 +130,7 @@ def test_customer_support_chatbot(data):
         "status": status
     }
 
-    # 7. Save results to CSV
+    # 7. Save results to CSV 
     file_exists = CSV_FILE.exists() and CSV_FILE.stat().st_size > 0
 
     with CSV_FILE.open("a", newline="", encoding="utf-8") as file:

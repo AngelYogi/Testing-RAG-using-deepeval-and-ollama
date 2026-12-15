@@ -1,3 +1,5 @@
 ollama qwen2.1b
 deepeval 
 python (.venv)
+ollama llama 3.2.1b
+
